@@ -1,0 +1,101 @@
+import React, { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+
+export default function HKLALACoin() {
+  const [wallet, setWallet] = useState("");
+  const [loggedIn, setLoggedIn] = useState(false);
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [balance, setBalance] = useState(0);
+
+  const handleLogin = () => {
+    if (username && password) {
+      setLoggedIn(true);
+    }
+  };
+
+  const handleClaim = () => {
+    setBalance(balance + 10);
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-gray-900 to-black text-white">
+      {/* Header */}
+      <header className="p-6 flex justify-between items-center shadow-md bg-black/70">
+        <h1 className="text-3xl font-bold">HKLALA TR 360</h1>
+        <nav className="space-x-6 hidden md:block">
+          <a href="#about" className="hover:text-yellow-400">About</a>
+          <a href="#roadmap" className="hover:text-yellow-400">Roadmap</a>
+          <a href="#wallet" className="hover:text-yellow-400">Wallet</a>
+          <a href="#social" className="hover:text-yellow-400">Social</a>
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section className="p-12 text-center">
+        <h2 className="text-4xl font-bold mb-4">Welcome to HKLALA TR 360 Coin</h2>
+        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
+          Coin Price: <span className="text-yellow-400 font-bold">$0.360</span> | 
+          Total Supply: <span className="text-yellow-400 font-bold">360,000,000</span>
+        </p>
+        <Button className="mt-6 bg-yellow-500 hover:bg-yellow-600 rounded-2xl px-6 py-3 text-lg">
+          Buy Coin
+        </Button>
+      </section>
+
+      {/* Login / Signup */}
+      <section className="p-6 flex justify-center">
+        <Card className="w-full max-w-md bg-gray-800/70">
+          <CardContent className="space-y-4">
+            {!loggedIn ? (
+              <>
+                <h3 className="text-xl font-semibold">Login / Signup</h3>
+                <Input placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} />
+                <Input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} />
+                <Button onClick={handleLogin} className="w-full bg-yellow-500 hover:bg-yellow-600">Continue</Button>
+              </>
+            ) : (
+              <>
+                <h3 className="text-xl font-semibold">Welcome {username} 🎉</h3>
+                <p>Your Balance: <span className="text-yellow-400">{balance} HKLALA</span></p>
+                <Button onClick={handleClaim} className="w-full bg-green-500 hover:bg-green-600">Claim Free 10 Coins</Button>
+              </>
+            )}
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* Roadmap */}
+      <section id="roadmap" className="p-12 text-center">
+        <h3 className="text-3xl font-bold mb-6">Roadmap</h3>
+        <ul className="space-y-4 max-w-2xl mx-auto text-gray-300">
+          <li>✅ Launch Website & Community</li>
+          <li>✅ Free Coin Airdrop to Subscribers</li>
+          <li>🚀 Coin Listing on Exchanges</li>
+          <li>🌎 Global Marketing & Partnerships</li>
+          <li>💰 Price Growth & Staking Rewards</li>
+        </ul>
+      </section>
+
+      {/* Wallet Section */}
+      <section id="wallet" className="p-12 text-center">
+        <h3 className="text-2xl font-bold mb-4">Official Wallet Address</h3>
+        <p className="text-yellow-400 font-mono">0xc9C87CC0FFc4e0F86BA0e087200DdeEcd0B98557</p>
+        <Button className="mt-4 bg-blue-500 hover:bg-blue-600">Connect MetaMask</Button>
+      </section>
+
+      {/* Social Links */}
+      <footer id="social" className="p-6 bg-black/80 text-center">
+        <h4 className="text-xl mb-4">Follow Us</h4>
+        <div className="flex justify-center space-x-6">
+          <a href="https://x.com/HklalaT20901" target="_blank" className="hover:text-yellow-400">Twitter/X</a>
+          <a href="https://tiktok.com/@hk.lalatr" target="_blank" className="hover:text-yellow-400">TikTok</a>
+          <a href="https://youtube.com/@hklalatr" target="_blank" className="hover:text-yellow-400">YouTube</a>
+        </div>
+        <p className="mt-6 text-gray-500">© 2025 HKLALA TR 360 Coin</p>
+      </footer>
+    </div>
+  );
+}
